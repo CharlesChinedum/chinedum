@@ -1,66 +1,84 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
 import Layout from "../Layouts/Layout.astro";
-
-import BlogNavbar from "../components/BlogNavbar.astro";
-import PageLayout from "../components/Layouts/PageLayout.astro";
-import { CLIENT_ROUTES } from "../data";
-import { getCollection, render } from "astro:content";
+import { formatDate, getPublishedPosts } from "../lib/posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
-
+  const posts = await getPublishedPosts();
   return posts.map((post) => ({
-    params: {
-      slug: post.data.slug,
-    },
-    props: {
-      post,
-    },
+    params: { slug: post.data.slug },
+    props: { post },
   }));
 }
 
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
 const { post } = Astro.props;
+const { title, description, date, keywords } = post.data;
 const { Content } = await render(post);
-const frontmatter = post.data;
 ---
 
 <Layout
-  title={`${frontmatter.title} — Chinedum U.`}
-  description={frontmatter.description}
-  type="article"
-  publishedDate={frontmatter.date}
-  keywords={frontmatter.keywords}
+  title={title}
+  description={description}
+  article={{ publishedAt: date, keywords }}
 >
-  <PageLayout>
-    <section>
-      <BlogNavbar />
-      <div class="lg:px-5 md:min-h-[70vh]">
-        <div class="container my-10 lg:mt-20 lg:mb-10">
-          <a href={CLIENT_ROUTES.blog}>
-            <p class="blue-text">{"< Back"}</p>
-          </a>
-          <div>
-            <div class="my-5">
-              <h2 class="text-3xl md:text-4xl text-gray-300 font-[600] mb-3">
-                {frontmatter.title}
-              </h2>
-              <h2 class="text-gray-500 text-lg">{frontmatter.date}</h2>
-            </div>
-            <div class="text-gray-500 text-lg">
-              <Content />
-            </div>
-          </div>
-        </div>
+  <article>
+    <header class="bg-ochre">
+      <div class="wrap pb-14 pt-12 md:pb-20 md:pt-16">
+        <a href="/blog/" class="link font-medium">Back to blog</a>
+        <h1 class="display mt-10 text-[clamp(2.75rem,8vw,7rem)]">{title}</h1>
+        <p class="mt-6 text-lg font-medium">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        </p>
       </div>
-    </section>
-  </PageLayout>
+    </header>
+    <div class="post wrap min-h-[40vh] py-14 md:py-20">
+      <Content />
+    </div>
+  </article>
 </Layout>
 
 <style>
-  body {
-    background-color: #121212;
+  .post > :global(*) {
+    max-width: 68ch;
   }
-  .blue-text {
-    color: #1f75fe;
+
+  .post :global(p),
+  .post :global(ul),
+  .post :global(ol) {
+    margin-block: 1.4em;
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+
+  .post :global(ul) {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+
+  .post :global(ol) {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+
+  .post :global(h2),
+  .post :global(h3) {
+    margin-top: 2em;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .post :global(a) {
+    @apply text-cobalt underline underline-offset-4;
+  }
+
+  .post :global(pre) {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9375rem;
   }
 </style>

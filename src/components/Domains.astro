@@ -1,0 +1,38 @@
+---
+import { domains, type Domain } from "../data";
+import LottieGraphic from "./LottieGraphic.astro";
+
+const panelColors: Record<Domain["animation"], string> = {
+  property: "bg-ochre",
+  wallet: "bg-cobalt text-white",
+  plant: "bg-ochre-light",
+};
+---
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap grid gap-6 pb-14 lg:grid-cols-2 lg:gap-16">
+    <h2 id="about-title" class="section-title">
+      Complex requirements, clear interfaces
+    </h2>
+    <p class="max-w-[58ch] self-end text-lg text-ink-soft">
+      I've shipped products in three industries where the details matter.
+      Whether it's launching something new or scaling an existing platform, I
+      care about what makes software feel effortless to use.
+    </p>
+  </div>
+
+  <ul class="grid lg:grid-cols-3">
+    {
+      domains.map(({ title, description, animation }) => (
+        <li class:list={["px-5 py-10 md:px-10 md:py-14", panelColors[animation]]}>
+          <LottieGraphic
+            name={animation}
+            class="mx-auto aspect-[4/3] w-full max-w-[26rem]"
+          />
+          <h3 class="mt-8 text-2xl font-bold tracking-tight">{title}</h3>
+          <p class="mt-2 max-w-[42ch]">{description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

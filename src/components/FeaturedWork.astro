@@ -1,0 +1,33 @@
+---
+import { Icon } from "astro-icon/components";
+import { projects } from "../data";
+import ProjectCard from "./ProjectCard.astro";
+
+const FEATURED_COUNT = 5;
+const featured = projects.slice(0, FEATURED_COUNT);
+---
+
+<section aria-labelledby="work-title" class="wrap py-20 md:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 id="work-title" class="section-title">Selected work</h2>
+    <a
+      href="/projects/"
+      class="group inline-flex min-h-11 items-center gap-2 font-semibold hover:text-cobalt"
+    >
+      All projects and experiments
+      <Icon
+        name="mdi:arrow-right"
+        size={20}
+        class="transition-transform duration-300 ease-out group-hover:translate-x-1"
+      />
+    </a>
+  </div>
+
+  <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+    {
+      featured.map((project, index) => (
+        <ProjectCard project={project} isWide={index === 0} />
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { playground } from "../data";
+---
+
+<ul class="border-t border-line">
+  {
+    playground.map(({ name, img, url, github, desc, techStack }) => (
+      <li class="row relative grid grid-cols-[6rem_minmax(0,1fr)] gap-x-5 border-b border-line py-6 md:grid-cols-[11rem_minmax(0,1fr)_14rem_auto] md:items-center md:gap-x-8">
+        <Image
+          src={img}
+          alt=""
+          widths={[192, 352]}
+          sizes="(min-width: 768px) 176px, 96px"
+          class="thumb aspect-[8/5] w-full rounded-md object-cover object-top"
+        />
+        <div>
+          <h3 class="text-xl font-bold tracking-tight">
+            <a href={url} target="_blank" rel="noopener" class="row-link">
+              {name}
+            </a>
+          </h3>
+          <p class="mt-1 text-ink-soft">{desc}</p>
+        </div>
+        <p class="col-start-2 mt-2 text-[0.9375rem] font-medium md:col-start-auto md:mt-0">
+          {techStack.join(", ")}
+        </p>
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${name} source on GitHub`}
+          class="relative z-10 col-start-2 -ml-3 grid h-11 w-11 place-items-center transition-colors hover:text-cobalt md:col-start-auto md:ml-0"
+        >
+          <Icon name="simple-icons:github" size={22} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .thumb,
+  .row-link {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .row-link {
+    display: inline-block;
+  }
+
+  .row-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .row:has(.row-link:hover) .thumb {
+    transform: scale(1.06) rotate(-1.5deg);
+  }
+
+  .row:has(.row-link:hover) h3 {
+    @apply text-cobalt;
+  }
+</style>
