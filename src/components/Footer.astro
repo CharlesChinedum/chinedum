@@ -1,31 +1,46 @@
 ---
-import { socials } from "../data";
-import FooterIcon from "./FooterIcon.astro";
+import { Icon } from "astro-icon/components";
+import { navLinks, SITE, socials } from "../data";
 
-const date = new Date();
-const year = date.getFullYear();
+const year = new Date().getFullYear();
 ---
 
-<footer class="w-full flex justify-center">
+<footer class="bg-ink text-white">
   <div
-    class="max-w-[760px] flex flex-col md:flex-row justify-between w-full text-center border-t-[1px] border-gray-700 py-4 px-7 text-gray-500 text-sm"
+    class="wrap flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between"
   >
-    <div>
-      <p>&copy; {year} Chinedum.</p>
-    </div>
-    <div class="flex justify-center gap-7 md:gap-3 my-3 md:my-0">
+    <p class="text-sand">&copy; {year} {SITE.name}</p>
+
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          navLinks.map(({ title, url }) => (
+            <li>
+              <a href={url} class="inline-block py-1 hover:text-ochre">
+                {title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ul class="-ml-3 flex md:ml-0">
       {
-        socials.map((item) => (
-          <FooterIcon url={item.url} icon={item.icon} title={item.title} />
+        socials.map(({ title, icon, url }) => (
+          <li>
+            <a
+              href={url}
+              target="_blank"
+              rel="me noopener"
+              aria-label={title}
+              class="grid h-11 w-11 place-items-center transition duration-300 ease-out hover:-translate-y-1 hover:text-ochre"
+            >
+              <Icon name={icon} size={20} />
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </footer>
-<!-- <Icon name={item.icon} size="sm" pack="mdi" class="w-5" /> -->
-
-<style>
-  /* [astro-icon="github"] {
-    color: red;
-  } */
-</style>

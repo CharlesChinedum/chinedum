@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { FeaturedProject } from "../data";
+
+interface Props {
+  project: FeaturedProject;
+  isWide?: boolean;
+  headingLevel?: "h2" | "h3";
+}
+
+const { project, isWide = false, headingLevel: Heading = "h3" } = Astro.props;
+const { name, img, tint, url, github, desc, techStack } = project;
+---
+
+<article class:list={["project reveal relative", isWide && "md:col-span-2"]}>
+  <div
+    class:list={[
+      "grid place-items-center overflow-hidden rounded-2xl",
+      isWide ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3]",
+    ]}
+    style={{ backgroundColor: tint }}
+  >
+    <Image
+      src={img}
+      alt={`${name} home screen`}
+      widths={[480, 800, 1200, 1600]}
+      sizes={isWide
+        ? "(min-width: 1320px) 850px, (min-width: 768px) 66vw, 84vw"
+        : "(min-width: 1320px) 520px, (min-width: 768px) 41vw, 84vw"}
+      class:list={[
+        "shot h-auto rounded-lg shadow-2xl",
+        isWide ? "w-[86%] md:w-[68%]" : "w-[86%]",
+      ]}
+    />
+  </div>
+
+  <div class="mt-5 flex items-start justify-between gap-4">
+    <Heading class="text-2xl font-bold tracking-tight">
+      {
+        url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener"
+            class="project-link inline-flex items-center gap-2"
+          >
+            {name}
+            <Icon name="mdi:arrow-top-right" size={22} class="arrow" />
+          </a>
+        ) : (
+          name
+        )
+      }
+    </Heading>
+    {
+      github && (
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${name} source on GitHub`}
+          class="relative z-10 -my-1.5 -mr-3 grid h-11 w-11 place-items-center transition-colors hover:text-cobalt"
+        >
+          <Icon name="simple-icons:github" size={22} />
+        </a>
+      )
+    }
+  </div>
+  <p class="mt-2 max-w-[60ch] text-ink-soft">{desc}</p>
+  <p class="mt-3 text-[0.9375rem] font-medium">{techStack.join(", ")}</p>
+</article>
+
+<style>
+  .shot,
+  .arrow {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Stretches the title link over the whole card. */
+  .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+  }
+
+  .project-link:focus-visible {
+    outline: none;
+  }
+
+  .project-link:focus-visible::after {
+    outline: 3px solid theme("colors.cobalt.DEFAULT");
+    outline-offset: 4px;
+  }
+
+  .project:has(.project-link:hover, .project-link:focus-visible) .shot {
+    transform: translateY(-2.5%) scale(1.04);
+  }
+
+  .project:has(.project-link:hover, .project-link:focus-visible) .arrow {
+    transform: translate(3px, -3px);
+  }
+</style>

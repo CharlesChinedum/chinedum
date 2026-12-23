@@ -1,0 +1,68 @@
+---
+import { navLinks, SITE } from "../data";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header sticky top-0 z-40 bg-ochre">
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a href="/" class="font-extrabold tracking-tight [font-stretch:112%]">
+      {SITE.name}
+    </a>
+
+    <nav aria-label="Main" class="flex items-center gap-7">
+      <ul class="hidden items-center gap-7 md:flex">
+        {
+          navLinks.map(({ title, url }) => (
+            <li>
+              <a
+                href={url}
+                class="nav-link relative py-2 text-[0.9375rem] font-medium"
+                aria-current={currentPath === url ? "page" : undefined}
+              >
+                {title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button
+        type="button"
+        data-goto-open
+        aria-haspopup="dialog"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-[0.9375rem] font-medium text-white transition duration-300 ease-out hover:bg-cobalt active:scale-95"
+      >
+        <span class="md:hidden">Menu</span>
+        <span class="hidden font-mono text-sm md:inline">goto</span>
+        <kbd
+          class="hidden rounded bg-white/20 px-1.5 font-mono text-xs leading-5 md:inline"
+          >/</kbd
+        >
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 2px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+</style>

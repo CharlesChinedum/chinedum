@@ -1,20 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+  content: ["./src/**/*.{astro,html,js,md,ts}"],
   theme: {
     extend: {
       colors: {
-        brand: {
-          100: "#1f75fe",
-          200: "",
-          300: "",
-          400: "",
-          500: "",
-          600: "",
-          700: "",
-          800: "",
-          900: "",
-        },
+        ink: { DEFAULT: "#16120e", soft: "#574f46", line: "#3a332b" },
+        ochre: { DEFAULT: "#dda863", light: "#f4c688" },
+        cobalt: { DEFAULT: "#1a4fe0", dark: "#123bb0" },
+        sand: "#bdb2a4",
+        line: "#dcd8d2",
+      },
+      fontFamily: {
+        sans: ["Archivo Variable", "Arial", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.2, 0.8, 0.2, 1)",
       },
     },
   },

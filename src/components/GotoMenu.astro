@@ -1,0 +1,108 @@
+---
+import { bookmarks } from "../data";
+---
+
+<dialog
+  id="goto-menu"
+  aria-label="Go to a page"
+  class="goto-menu m-0 mx-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-2xl bg-ink p-0 text-white"
+>
+  <div class="flex items-center gap-3 border-b border-ink-line px-5">
+    <label for="goto-query" class="shrink-0 font-mono text-ochre">
+      $ goto jump
+    </label>
+    <input
+      id="goto-query"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="goto-results"
+      aria-autocomplete="list"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder="work"
+      class="h-16 w-full min-w-0 bg-transparent font-mono text-white caret-ochre outline-none placeholder:text-sand/60"
+    />
+    <button
+      type="button"
+      data-goto-close
+      class="-mr-2 min-h-11 shrink-0 px-2 text-sm text-sand hover:text-white"
+    >
+      Close
+    </button>
+  </div>
+
+  <div
+    id="goto-results"
+    role="listbox"
+    aria-label="Bookmarks"
+    class="max-h-[56vh] overflow-y-auto p-2"
+  >
+    {
+      bookmarks.map(({ name, label, url }) => (
+        <a
+          id={`goto-${name}`}
+          href={url}
+          role="option"
+          aria-selected="false"
+          tabindex="-1"
+          data-search={`${name} ${label}`.toLowerCase()}
+          class="goto-option flex min-h-12 items-center justify-between gap-4 rounded-lg px-3 text-white"
+        >
+          <span>{label}</span>
+          <span aria-hidden="true" class="goto-name font-mono text-sm text-sand">
+            {name}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+  <p id="goto-empty" role="status" class="px-5 pb-5 font-mono text-sm text-sand"></p>
+</dialog>
+
+<style>
+  .goto-menu::backdrop {
+    background: rgb(22 18 14 / 0.55);
+  }
+
+  .goto-option[hidden],
+  #goto-empty:empty {
+    display: none;
+  }
+
+  .goto-option[aria-selected="true"] {
+    @apply bg-ochre text-ink;
+  }
+
+  .goto-option[aria-selected="true"] .goto-name {
+    @apply text-ink;
+  }
+
+  .goto-menu[open] {
+    animation: menu-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .goto-menu[open]::backdrop {
+    animation: backdrop-in 0.25s ease-out;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.97);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { initGotoMenu } from "../lib/goto-menu";
+
+  initGotoMenu();
+</script>

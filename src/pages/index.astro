@@ -1,36 +1,21 @@
 ---
-import "../styles/global.css";
-
-import Layout from "../Layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Tools from "../components/Tools.astro";
-import Experience from "../components/Experience.astro";
-import Projects from "../components/Projects.astro";
-import Playground from "../components/Playground.astro";
 import Contact from "../components/Contact.astro";
+import Domains from "../components/Domains.astro";
+import Experience from "../components/Experience.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
+import Hero from "../components/Hero.astro";
+import ToolGrid from "../components/ToolGrid.astro";
+import Layout from "../Layouts/Layout.astro";
 ---
 
-<Layout
-  title="Charles Ugbor — Fullstack Software Engineer"
-  description="Charles Ugbor is a Fullstack Software Engineer building fast, accessible web apps with React, Next.js, Vue, and Astro."
->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-  >
-    <div class="glow-hero"></div>
-  </div>
-
-  <Navbar />
-  <div class="flex justify-center">
-    <Hero />
-  </div>
-  <About />
-  <Tools />
+<Layout>
+  <Hero />
+  <FeaturedWork />
+  <Domains />
   <Experience />
-  <Projects />
-  <Playground />
+  <section aria-labelledby="tools-title" class="wrap py-20 md:py-28">
+    <h2 id="tools-title" class="section-title mb-12">Tools I reach for</h2>
+    <ToolGrid />
+  </section>
   <Contact />
 </Layout>

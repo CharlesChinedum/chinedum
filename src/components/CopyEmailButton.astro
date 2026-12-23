@@ -1,0 +1,47 @@
+---
+import { LINKS } from "../data";
+import LottieGraphic from "./LottieGraphic.astro";
+---
+
+<button
+  type="button"
+  data-copy-email={LINKS.email}
+  class="btn btn-white min-w-[11rem]"
+>
+  <LottieGraphic name="copied" trigger="manual" class="hidden h-7 w-7" />
+  <span data-copy-label aria-live="polite">Copy email</span>
+</button>
+
+<script>
+  import type { LottieGraphic } from "../lib/lottie-graphic";
+
+  const RESET_DELAY_MS = 2400;
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy-email]")
+    .forEach((button) => {
+      const label = button.querySelector<HTMLElement>("[data-copy-label]");
+      const tick = button.querySelector<LottieGraphic>("lottie-graphic");
+      const email = button.dataset.copyEmail;
+      if (!label || !tick || !email) return;
+
+      const idleLabel = label.textContent;
+      let resetTimer: number | undefined;
+
+      button.addEventListener("click", async () => {
+        clearTimeout(resetTimer);
+        try {
+          await navigator.clipboard.writeText(email);
+          label.textContent = "Copied";
+          tick.classList.remove("hidden");
+          tick.play();
+        } catch {
+          label.textContent = "Copy failed";
+        }
+        resetTimer = window.setTimeout(() => {
+          label.textContent = idleLabel;
+          tick.classList.add("hidden");
+        }, RESET_DELAY_MS);
+      });
+    });
+</script>

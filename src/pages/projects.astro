@@ -1,59 +1,43 @@
 ---
+import PageBand from "../components/PageBand.astro";
+import PlaygroundList from "../components/PlaygroundList.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { LINKS, projects } from "../data";
 import Layout from "../Layouts/Layout.astro";
-import "../styles/global.css";
-
-import BlogNavbar from "../components/BlogNavbar.astro";
-import PageLayout from "../components/Layouts/PageLayout.astro";
-import { projects, CLIENT_ROUTES } from "../data";
-import Card from "../components/Card.astro";
 ---
 
 <Layout
-  title="Projects — Charles Ugbor"
+  title="Projects"
   description="A selection of projects Charles Ugbor has built — spanning web apps, platforms, and developer tools using Next.js, Rust, Astro, and more."
 >
-  <PageLayout>
-    <section>
-      <BlogNavbar />
-      <div class="flex justify-center items-start my-20">
-        <div class="container text-gray-400 lg:px-5 pb-7">
-          <div class="mb-7">
-            <h2 class="text-gray-200 text-2xl md:text-3xl font-[600]">
-              Projects
-            </h2>
-            <p
-              class="text-gray-400 leading-[30px] monserrat tracking-wider lg:text-center xl:text-start"
-            >
-              In my free time, I enjoy <span class="text-brand-100"
-                >building</span
-              > projects that I find interesting or genuinely useful—often as a way
-              to explore new ideas, deepen my understanding of certain technologies,
-              or solve problems that caught my attention. Below are a few examples;
-              you can find more experimental and side projects on my <span
-                class="text-brand-100"
-                ><a href={CLIENT_ROUTES.socials.github}>GitHub.</a>
-              </span>
-            </p>
-          </div>
+  <PageBand title="Projects">
+    <p>
+      Products I've shipped for teams, and tools I built because I wanted them
+      to exist. There's more on
+      <a href={LINKS.github} class="link" target="_blank" rel="noopener"
+        >GitHub</a
+      >.
+    </p>
+  </PageBand>
 
-          <div class="w-full flex justify-center py-7">
-            <div class="w-full flex flex-wrap gap-7 justify-start">
-              {
-                projects.map((item) => (
-                  <Card
-                    title={item.name}
-                    desc={item.desc}
-                    img={`../projects/${item.img}`}
-                    url={item.url}
-                    src={item.github}
-                    stack={item.techStack}
-                  />
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </PageLayout>
+  <div class="wrap grid gap-x-8 gap-y-14 py-16 md:grid-cols-2 md:py-24">
+    {
+      projects.map((project, index) => (
+        <ProjectCard
+          project={project}
+          isWide={index === 0}
+          headingLevel="h2"
+        />
+      ))
+    }
+  </div>
+
+  <section aria-labelledby="playground-title" class="wrap pb-20 md:pb-28">
+    <h2 id="playground-title" class="section-title">Playground</h2>
+    <p class="mb-10 mt-4 max-w-[58ch] text-lg text-ink-soft">
+      Personal experiments and learning projects. Some are finished, some are
+      still in progress.
+    </p>
+    <PlaygroundList />
+  </section>
 </Layout>

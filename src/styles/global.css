@@ -1,170 +1,121 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat&display=swap");
-/* font-family: 'Montserrat', sans-serif; */
+@import "@fontsource-variable/archivo/wdth.css";
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-::-webkit-scrollbar {
-  background: gray;
-  width: 5px;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background: #92b8f5;
-}
-
-body {
-  background-color: #121212;
-}
-
-.blue-text {
-  color: #1f75fe;
-}
-
-/* Visible keyboard focus for interactive elements */
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid #1f75fe;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.monserrat {
-  font-family: "Montserrat", sans-serif;
-}
-
-/* Helvetica
-Arial
-Verdana 
-Lucida Grande */
-
-:root {
-  --black-gradient: linear-gradient(
-    144.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-  --card-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
-}
-
-* {
-  scroll-behavior: smooth;
-}
-
-.bg-blue-gradient {
-  background: linear-gradient(
-    157.81deg,
-    #def9fa -43.27%,
-    #bef3f5 -21.24%,
-    #9dedf0 12.19%,
-    #7de7eb 29.82%,
-    #5ce1e6 51.94%,
-    #33bbcf 90.29%
-  );
-}
-
-.bg-black-gradient {
-  background: linear-gradient(
-    144.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-}
-
-.bg-black-gradient-2 {
-  background: linear-gradient(
-    -168.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-}
-
-.box-shadow {
-  box-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
-}
-
-.sidebar {
-  -webkit-animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-@-webkit-keyframes slide-top {
-  0% {
-    -webkit-transform: translateY(100px);
-    transform: translateY(100px);
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    color-scheme: light;
   }
-  100% {
-    -webkit-transform: translateY(0);
-    transform: translateY(0);
+
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-cobalt text-white;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@keyframes slide-top {
-  0% {
-    -webkit-transform: translateY(100px);
-    transform: translateY(100px);
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
   }
-  100% {
-    -webkit-transform: translateY(0);
-    transform: translateY(0);
+
+  .display {
+    font-stretch: 118%;
+    @apply font-extrabold leading-[0.95] tracking-[-0.035em];
+  }
+
+  .section-title {
+    @apply display text-[clamp(2.25rem,5vw,4rem)];
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition duration-300 ease-out active:scale-[0.97];
+  }
+
+  .btn-cobalt {
+    @apply bg-cobalt text-white hover:bg-ink;
+  }
+
+  .btn-white {
+    @apply bg-white text-ink hover:bg-ochre-light;
+  }
+
+  .btn-outline {
+    @apply border-2 border-current hover:bg-ink hover:text-white;
+  }
+
+  /* Underline that wipes out and redraws from the left on hover. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px
+      no-repeat;
+    padding-bottom: 2px;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:translate-y-0;
   }
 }
 
-.blue__gradient {
-  background: linear-gradient(180deg, rgba(188, 165, 255, 0) 0%, #214d76 100%);
-  filter: blur(123px);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  .link:hover {
+    animation: redraw-underline 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Without scroll-timeline support, content simply renders in place. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 240px;
+    }
+  }
 }
 
-/* ---- Glassmorphism ---- */
-
-/* Frosted surface for floating panels (mobile menu, pills). */
-.glass {
-  background-color: rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.5);
-}
-
-/* Sticky top bar — tuned so content blurs as it scrolls underneath. */
-.glass-nav {
-  background-color: rgba(18, 18, 18, 0.6);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* Soft brand glow that sits behind the hero so glass has something
-   to refract. Purely decorative; pointer-events disabled at usage. */
-.glow-hero {
-  width: min(680px, 90vw);
-  height: 680px;
-  margin-top: -220px;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(31, 117, 254, 0.18) 0%,
-    rgba(31, 117, 254, 0) 70%
-  );
-  filter: blur(60px);
-}
-
-/* Respect users who prefer reduced motion / effects sensitivity:
-   backdrop blur can be heavy on low-end GPUs. */
 @media (prefers-reduced-motion: reduce) {
-  .glass,
-  .glass-nav {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
-  .glass-nav {
-    background-color: rgba(18, 18, 18, 0.92);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+@keyframes redraw-underline {
+  from {
+    background-size: 0 2px;
   }
 }
