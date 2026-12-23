@@ -1,0 +1,30 @@
+---
+interface Props {
+  name: "property" | "wallet" | "plant" | "copied" | "plane" | "lost";
+  /** "view" plays once on screen and again on hover; "manual" waits for play(). */
+  trigger?: "view" | "manual";
+  class?: string;
+}
+
+const { name, trigger = "view", class: className } = Astro.props;
+
+const files = import.meta.glob<string>("../animations/*.json", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+---
+
+<lottie-graphic
+  data-src={files[`../animations/${name}.json`]}
+  data-trigger={trigger}
+  class:list={["block", className]}
+  aria-hidden="true"></lottie-graphic>
+
+<script>
+  import { LottieGraphic } from "../lib/lottie-graphic";
+
+  if (!customElements.get("lottie-graphic")) {
+    customElements.define("lottie-graphic", LottieGraphic);
+  }
+</script>
