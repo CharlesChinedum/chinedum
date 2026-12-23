@@ -9,18 +9,24 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "generate:animations": "node scripts/generate-animations.mjs",
+    "generate:images": "node scripts/generate-images.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/tailwind": "^6.0.2",
+    "@fontsource-variable/archivo": "^5.3.1",
     "astro": "^5.18.2",
     "astro-icon": "^1.1.5",
+    "lottie-web": "^5.13.0",
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/simple-icons": "^1.2.107",
     "typescript": "^6.0.3"
   }
 }
